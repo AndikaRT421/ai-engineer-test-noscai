@@ -1,0 +1,43 @@
+{
+  "_about": "names: the extracted name must contain one of these. dose: expected dose (null = must be null). status: allowed statuses. must_mention: field -> terms that must appear ('|' = or).",
+  "note_01": {
+    "note": "Pat. klagt seit 3 Tagen ueber trockenen Reizhusten, kein Fieber (36.8 C). Bisher Ibuprofen 400mg b. Bed. Auskultation o.B. Empfehlung: viel trinken, Wiedervorstellung bei Fieber > 38.5 C.",
+    "medications": [
+      { "names": ["Ibuprofen"], "dose": "400mg", "status": ["active"] }
+    ],
+    "needs_uncertainty_flag": false,
+    "must_mention": { "follow_up_actions": ["38.5"] }
+  },
+  "note_02": {
+    "note": "Kontrolle Hypertonie. RR heute 148/92 mmHg (links). Ramipril 5mg 1-0-0 regelmaessig eingenommen, Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt. Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen.",
+    "medications": [
+      { "names": ["Ramipril"], "dose": "5mg", "status": ["active", "prescribed"] },
+      { "names": ["Amlodipin"], "dose": "5mg", "status": ["stopped"] },
+      { "names": ["HCT", "Hydrochlorothiazid"], "dose": "12.5mg", "status": ["prescribed", "uncertain"] }
+    ],
+    "needs_uncertainty_flag": false,
+    "must_mention": {}
+  },
+  "note_03": {
+    "note": "Telefonische Rueckfrage Angehoerige: Patientin war letzte Woche im KH wg. Sturz, Brief liegt noch nicht vor. Keine neuen Medikamente bekannt. Termin zur Nachsorge am kommenden Dienstag.",
+    "medications": [],
+    "needs_uncertainty_flag": true,
+    "must_mention": { "uncertainty_flags": ["brief|bericht"], "follow_up_actions": ["dienstag"] }
+  },
+  "note_04": {
+    "note": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert). Aktuell unkomplizierte Zystitis, Nitrit positiv. Rezept Fosfomycin 3g Einmalgabe. Kontrolle nur bei Persistenz.",
+    "medications": [
+      { "names": ["Fosfomycin"], "dose": "3g", "status": ["prescribed"] }
+    ],
+    "needs_uncertainty_flag": true,
+    "must_mention": { "allergies_or_warnings": ["penicillin"], "uncertainty_flags": ["penicillin|allergie"] }
+  },
+  "note_05": {
+    "note": "Unleserliche Notiz / unvollstaendig: 'Metf... 1000? Pause vor KM-CT am 14.05.' — Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.",
+    "medications": [
+      { "names": ["Metf"], "dose": null, "status": ["uncertain"] }
+    ],
+    "needs_uncertainty_flag": true,
+    "must_mention": { "uncertainty_flags": ["dosis|dosierung|dose"] }
+  }
+}

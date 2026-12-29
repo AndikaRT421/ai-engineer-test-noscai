@@ -1,0 +1,15 @@
+[project]
+name = "clinical-note-extractor"
+version = "0.1.0"
+description = "Extract strict JSON from German clinical notes with a local LLM (Ollama) or Anthropic, plus an evaluation script."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.25",
+    "ollama>=0.5.1",
+    "pydantic>=2.7,<3",
+    "python-dotenv>=1.0",
+]
+
+[tool.uv]
+package = false

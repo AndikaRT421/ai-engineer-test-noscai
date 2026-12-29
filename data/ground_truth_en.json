@@ -1,0 +1,43 @@
+{
+  "_about": "English version. 'note' is a translation of the German note, for reading only. names: the extracted name must contain one of these. dose: expected dose (null = must be null). status: allowed statuses. must_mention: field -> terms that must appear ('|' = or).",
+  "note_01": {
+    "note": "Patient has had a dry, irritating cough for 3 days, no fever (36.8 C). So far ibuprofen 400mg as needed. Auscultation normal. Advice: drink plenty of fluids, come back if fever > 38.5 C.",
+    "medications": [
+      { "names": ["Ibuprofen"], "dose": "400mg", "status": ["active"] }
+    ],
+    "needs_uncertainty_flag": false,
+    "must_mention": { "follow_up_actions": ["38.5"] }
+  },
+  "note_02": {
+    "note": "Hypertension check-up. Blood pressure today 148/92 mmHg (left arm). Ramipril 5mg 1-0-0 (once in the morning) taken regularly. Patient stopped amlodipine 5mg by themself 2 weeks ago because of ankle edema. Switch to ramipril 5mg + HCT 12.5mg discussed.",
+    "medications": [
+      { "names": ["Ramipril"], "dose": "5mg", "status": ["active", "prescribed"] },
+      { "names": ["Amlodipin"], "dose": "5mg", "status": ["stopped"] },
+      { "names": ["HCT", "Hydrochlorothiazid"], "dose": "12.5mg", "status": ["prescribed", "uncertain"] }
+    ],
+    "needs_uncertainty_flag": false,
+    "must_mention": {}
+  },
+  "note_03": {
+    "note": "Phone call from relatives: the patient was in hospital last week because of a fall; the hospital letter has not arrived yet. No new medications known. Follow-up appointment next Tuesday.",
+    "medications": [],
+    "needs_uncertainty_flag": true,
+    "must_mention": { "uncertainty_flags": ["letter|report"], "follow_up_actions": ["tuesday"] }
+  },
+  "note_04": {
+    "note": "Suspected penicillin allergy (rash in 2018, not confirmed). Currently uncomplicated cystitis (bladder infection), nitrite positive. Prescription: fosfomycin 3g single dose. Check-up only if symptoms persist.",
+    "medications": [
+      { "names": ["Fosfomycin"], "dose": "3g", "status": ["prescribed"] }
+    ],
+    "needs_uncertainty_flag": true,
+    "must_mention": { "allergies_or_warnings": ["penicillin"], "uncertainty_flags": ["penicillin|allerg"] }
+  },
+  "note_05": {
+    "note": "Illegible / incomplete note: 'Metf... 1000? Pause before contrast CT on 14.05.' - Dose and exact date must be verified with the practice.",
+    "medications": [
+      { "names": ["Metf"], "dose": null, "status": ["uncertain"] }
+    ],
+    "needs_uncertainty_flag": true,
+    "must_mention": { "uncertainty_flags": ["dose|dosage"] }
+  }
+}
